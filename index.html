@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b12"><title>relay — prześlij plik</title>
+<style>
+:root{color-scheme:dark;--bg:#090b12;--panel:#111521;--line:#252c3b;--muted:#929bad;--text:#f4f6fb;--accent:#a78bfa;--cyan:#67e8f9}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#292044 0,transparent 48%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;display:flex;flex-direction:column}
+header{height:76px;border-bottom:1px solid #ffffff0d;display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - 1060px)/2));}
+.brand{font-size:21px;font-weight:750;letter-spacing:-.8px}.brand i{font-style:normal;color:var(--accent)}.secure{color:#aab4c5;font-size:12px;display:flex;gap:8px;align-items:center}.dot{width:7px;height:7px;background:#55d6a5;border-radius:50%;box-shadow:0 0 12px #55d6a5}
+main{width:min(100% - 32px,620px);margin:66px auto 80px;flex:1}.eyebrow{text-align:center;text-transform:uppercase;letter-spacing:2.5px;font-size:10px;font-weight:700;color:var(--accent)}h1{text-align:center;font-size:clamp(34px,7vw,49px);letter-spacing:-2px;line-height:1.08;margin:13px 0 12px}.sub{text-align:center;color:var(--muted);margin:0 auto 34px;max-width:430px}
+.panel{background:linear-gradient(145deg,#151a29,#101420);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 22px 80px #0005}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;background:#090d17;border:1px solid #202738;border-radius:12px;margin-bottom:22px}.tab{border:0;border-radius:9px;background:transparent;color:#929bad;padding:11px;font:inherit;font-weight:650;cursor:pointer}.tab.active{background:#242038;color:#e8ddff;box-shadow:inset 0 0 0 1px #68539b}
+.drop{border:1px dashed #55506d;background:#171728;border-radius:15px;min-height:190px;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;cursor:pointer;transition:.18s}.drop:hover,.drop.over{border-color:var(--accent);background:#201c35}.upload-icon{width:48px;height:48px;border-radius:14px;background:#29213f;color:#c4b5fd;display:grid;place-items:center;margin:0 auto 12px;font-size:23px}.drop strong{display:block;font-size:15px}.drop small{display:block;color:var(--muted);margin-top:5px}.drop input{display:none}
+.file{display:none;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#0d121d}.file-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;background:#29213f;color:#c4b5fd}.file-info{min-width:0;flex:1}.file-info b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}.file-info small{color:var(--muted)}.remove{border:0;background:none;color:#9aa3b5;font-size:20px;cursor:pointer}
+.field{margin-top:18px}.field label{display:block;font-size:12px;color:#aab3c4;font-weight:650;margin-bottom:8px}.inputrow{display:flex;gap:9px}.inputrow input{min-width:0;flex:1;background:#0a0f19;border:1px solid var(--line);border-radius:10px;padding:12px 13px;color:white;font:inherit;outline:none}.inputrow input:focus{border-color:#9580d4}.btn{border:0;border-radius:10px;padding:12px 18px;background:linear-gradient(110deg,#a78bfa,#8b7cf6);color:#110d20;font:inherit;font-weight:750;cursor:pointer;white-space:nowrap;transition:filter .15s,transform .15s}.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}.primary{width:100%;margin-top:18px;padding:14px}.hint{font-size:11px;color:#7f899b;text-align:center;margin:14px 0 0}.divider{height:1px;background:var(--line);margin:22px 0}.status{display:none;margin-top:18px;padding:13px;border-radius:11px;background:#0b1820;border:1px solid #23453f;color:#a9f3d4;font-size:13px}.status.error{background:#211216;border-color:#60333a;color:#ffb4bc}.status.show{display:block}.progress{height:5px;background:#242a39;border-radius:8px;overflow:hidden;margin-top:10px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#a78bfa,#67e8f9);transition:width .15s}.hidden{display:none!important}
+footer{text-align:center;color:#697386;font-size:11px;padding:20px;border-top:1px solid #ffffff0a}footer span{color:#a78bfa}
+@media(max-width:520px){header{height:64px;padding:0 18px}.secure{font-size:10px}main{margin:43px auto 56px}.panel{padding:16px}.inputrow{flex-direction:column}.inputrow .btn{width:100%}.drop{min-height:170px}}
+</style>
+</head>
+<body>
+<header><div class="brand">relay<i>.</i></div><div class="secure"><span class="dot"></span> Bezpieczne połączenie P2P</div></header>
+<main>
+<div class="eyebrow">prosto · szybko · prywatnie</div><h1>Prześlij plik.<br><span style="color:#b9a5ff">Bez ograniczeń.</span></h1>
+<p class="sub">Wyślij pliki bezpośrednio między urządzeniami. Bez konta, bez przechowywania na serwerze.</p>
+<section class="panel">
+<div class="tabs"><button class="tab active" id="sendTab">↑ Wyślij plik</button><button class="tab" id="receiveTab">↓ Odbierz plik</button></div>
+<div id="sendView">
+<label class="drop" id="drop"><input type="file" id="picker"><span><span class="upload-icon">↑</span><strong>Upuść plik tutaj lub kliknij, aby wybrać</strong><small>Dowolny format pliku · transfer bezpośredni</small></span></label>
+<div class="file" id="fileCard"><div class="file-icon">▤</div><div class="file-info"><b id="fileName"></b><small id="fileSize"></small></div><button class="remove" id="removeFile" aria-label="Usuń plik">×</button></div>
+<div class="field"><label for="roomCode">Kod odbiorcy</label><div class="inputrow"><input id="roomCode" placeholder="Wpisz kod od odbiorcy" autocomplete="off"><button class="btn" id="connectBtn">Połącz</button></div></div>
+<button class="btn primary" id="sendBtn" disabled>Wyślij plik <span>→</span></button>
+</div>
+<div id="receiveView" class="hidden">
+<div class="drop" style="cursor:default"><div><div class="upload-icon">⌁</div><strong>Twój kod do odbioru</strong><small>Przekaż go osobie, która wysyła Ci plik</small><div class="inputrow" style="margin-top:17px"><input id="myCode" readonly value="Łączenie…"><button class="btn" id="copyBtn">Kopiuj</button></div></div></div>
+<div class="status show" id="receiveStatus">Uruchamiam bezpieczny kanał połączenia…</div>
+</div>
+<div class="status" id="status"></div>
+<div class="progress" id="progress" style="display:none"><span id="bar"></span></div>
+<p class="hint">Pliki przesyłane są bezpośrednio między przeglądarkami. Relay nie zapisuje ich na serwerze.</p>
+</section>
+</main>
+<footer>Przesyłaj swobodnie. <span>relay.</span></footer>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);let file=null,peer=null,connection=null,received=[],incoming=null;
+const fmt=n=>n<1024? n+' B':n<1048576?(n/1024).toFixed(1)+' KB':n<1073741824?(n/1048576).toFixed(1)+' MB':(n/1073741824).toFixed(2)+' GB';
+function showStatus(message,error=false){const el=$('status');el.textContent=message;el.className='status show'+(error?' error':'')}
+function progress(p){$('progress').style.display='block';$('bar').style.width=p+'%'}
+function choose(f){if(!f)return;file=f;$('fileCard').style.display='flex';$('fileName').textContent=f.name;$('fileSize').textContent=fmt(f.size);$('sendBtn').disabled=!connection||!connection.open}
+$('drop').onclick=()=>$('picker').click();$('picker').onchange=e=>choose(e.target.files[0]);
+$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('over')};$('drop').ondragleave=()=>$('drop').classList.remove('over');$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('over');choose(e.dataTransfer.files[0])};
+$('removeFile').onclick=()=>{file=null;$('fileCard').style.display='none';$('picker').value='';$('sendBtn').disabled=true};
+function switchTab(receive){$('sendTab').classList.toggle('active',!receive);$('receiveTab').classList.toggle('active',receive);$('sendView').classList.toggle('hidden',receive);$('receiveView').classList.toggle('hidden',!receive);$('status').classList.remove('show');$('progress').style.display='none'}
+$('sendTab').onclick=()=>switchTab(false);$('receiveTab').onclick=()=>switchTab(true);
+function initPeer(){if(!window.Peer){$('receiveStatus').textContent='Nie udało się załadować modułu połączeń. Odśwież stronę.';return}peer=new Peer(undefined,{debug:0});peer.on('open',id=>$('myCode').value=id);peer.on('connection',conn=>{connection=conn;conn.on('open',()=>{$('receiveStatus').textContent='Połączono! Oczekiwanie na plik…'});conn.on('data',data=>{if(data.type==='meta'){incoming=data;received=[];$('receiveStatus').textContent='Odbieranie: '+data.name+' ('+fmt(data.size)+')';progress(0)}else if(data.type==='chunk'){received.push(data.data);const p=Math.min(100,Math.round(received.length/(incoming.total)*100));progress(p);$('receiveStatus').textContent='Odbieranie pliku… '+p+'%'}else if(data.type==='done'){const blob=new Blob(received,{type:incoming.mime||'application/octet-stream'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=incoming.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);$('receiveStatus').textContent='Gotowe! Plik został pobrany.';received=[]}});conn.on('close',()=>{$('receiveStatus').textContent='Połączenie zakończone.'})});peer.on('error',e=>{$('receiveStatus').textContent='Błąd połączenia: '+e.type})}
+$('copyBtn').onclick=()=>{const v=$('myCode').value;navigator.clipboard?.writeText(v);$('copyBtn').textContent='Skopiowano';setTimeout(()=>$('copyBtn').textContent='Kopiuj',1400)};
+$('connectBtn').onclick=()=>{const code=$('roomCode').value.trim();if(!code){showStatus('Wpisz kod odbiorcy.',true);return}if(!peer||peer.destroyed)initPeer();showStatus('Łączenie z odbiorcą…');connection=peer.connect(code,{reliable:true});connection.on('open',()=>{showStatus('Połączono z odbiorcą. Możesz wysłać plik.');$('sendBtn').disabled=!file});connection.on('error',()=>showStatus('Nie udało się połączyć. Sprawdź kod odbiorcy.',true));connection.on('close',()=>showStatus('Połączenie zostało zamknięte.',true))};
+$('sendBtn').onclick=async()=>{if(!file||!connection?.open)return;const chunkSize=16*1024,total=Math.ceil(file.size/chunkSize);connection.send({type:'meta',name:file.name,size:file.size,mime:file.type,total});$('sendBtn').disabled=true;showStatus('Wysyłanie pliku…');for(let i=0;i<total;i++){const part=file.slice(i*chunkSize,Math.min(file.size,(i+1)*chunkSize));connection.send({type:'chunk',data:await part.arrayBuffer()});progress(Math.round((i+1)/total*100));await new Promise(r=>setTimeout(r,0))}connection.send({type:'done'});showStatus('Plik wysłany pomyślnie.');$('sendBtn').disabled=false};
+initPeer();
+</script>
+</body></html>
